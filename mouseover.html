@@ -1,0 +1,25 @@
+<html>
+    <head>
+        <title>EventListener</title>
+    </head>
+    <body>
+        <h2>Evenet Listeners</h2>
+        <p>Example of addEventListener() method to add many events on the same button.</p>
+
+        <button id="myBtn">Test It</button>
+        <p id="p1"> </p>
+        <script>
+            var x = document.getElementById("myBtn");
+            x.addEventListener("mouseover",write);
+            x.addEventListener("mouseover",print)
+            function write()
+            {
+                alert("Hello")
+            }
+            function print()
+            {
+                alert("Clicked")
+            }
+        </script>
+    </body>
+</html>

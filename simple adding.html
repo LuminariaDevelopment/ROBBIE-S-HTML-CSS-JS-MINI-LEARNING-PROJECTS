@@ -1,0 +1,26 @@
+<html>
+    <head>
+        <title>Simple Calculator</title>
+    </head>
+    <body>
+        <form>
+            <label for="textbox">Enter first number: </label>
+            <input type="text" id="num1"/>
+            <br>
+            <label for="textbox">Enter Second Number: </label>
+            <input type="text" id="num2">
+            <br>
+            <button onclick="Add()">Add</button>
+            <button type="reset">Reset</button>
+        </form>
+        <script>
+            function Add() 
+            {
+                num1 = document.getElementById("num1").value;
+                num2 = document.getElementById("num2").value;
+                answer = (num1) + (num2); 
+                alert(answer);    
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toggle Day and Night Mode</title>
+    <link rel="stylesheet" href="togglestyle.css"> 
+</head>
+<body>
+    <input type="checkbox" class="input" id="dark-mode">
+    <label for="dark-mode" class="label">
+        <div class="circle"></div>
+    </label>
+    <script>
+        const inputEl = document.querySelector(".input");
+        const bodyEl = document.querySelector("body");
+
+        inputEl.checked = JSON.parse(localStorage.getItem("mode"));
+        updateBody();
+
+        function updateBody() {
+            if (inputEl.checked) {
+                bodyEl.style.background = "black";
+            } else {
+                bodyEl.style.background = "white";
+            }
+        }
+
+        inputEl.addEventListener("input", () => {
+            updateBody();
+            updateLocalStorage();
+        });
+
+        function updateLocalStorage() {
+            localStorage.setItem("mode", JSON.stringify(inputEl.checked));
+        }
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ripple Effect</title>
+        <style>
+              body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    align-items: center;
+    background-color: aliceblue;
+    font-family: sans-serif;
+  }
+  
+  .btn {
+    background-color: lightpink;
+    padding: 20px 40px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px;
+    text-decoration: none;
+    color: black;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn::before {
+    content: "";
+    position: absolute;
+    background-color: aquamarine;
+    width: 20px;
+    height: 20px;
+    left:50%; 
+    top:50%;
+    transform: translate (-50%, -50%);
+    border-radius: 50%;
+    transition: width 0.55, height0.5s;
+  }
+
+  .btn:hover::before {
+   width: 300px;
+   height: 300px; 
+  }
+  .btn span{
+    position: relative;
+    z-index: 1;
+  }
+        </style>
+    </head>
+    <body>
+        <a href="#" class="btn"><span>Button</span></a>
+    </body>
+</html>

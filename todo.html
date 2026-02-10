@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Master - Productivity App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg: #f8fafc;
+            --text: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Inter', -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input:focus {
+            border-color: var(--primary);
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .list li {
+            background: #f1f5f9;
+            margin-bottom: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task-text {
+            flex: 1;
+        }
+
+        .checked .task-text {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .actions i {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .fa-check-square {
+            color: #94a3b8;
+        }
+
+        .checked .fa-check-square {
+            color: #22c55e;
+        }
+
+        .fa-trash {
+            color: #f87171;
+        }
+
+        .fa-trash:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Task Master</h1>
+        <form class="form">
+            <input type="text" class="input" placeholder="What needs to be done?" autocomplete="off">
+        </form>
+        <ul class="list"></ul>
+    </div>
+
+    <script>
+        const formEl = document.querySelector(".form");
+        const inputEl = document.querySelector(".input");
+        const ulEl = document.querySelector(".list");
+
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        tasks.forEach(task => {
+            renderTask(task);
+        });
+
+        formEl.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (inputEl.value.trim() === "") return;
+            const task = { name: inputEl.value, checked: false };
+            tasks.push(task);
+            renderTask(task);
+            updateLocalStorage();
+            inputEl.value = "";
+        });
+
+        function renderTask(task) {
+            const liEl = document.createElement("li");
+            if (task.checked) liEl.classList.add("checked");
+
+            liEl.innerHTML = `
+                <span class="task-text">${task.name}</span>
+                <div class="actions">
+                    <i class="fas fa-check-square"></i>
+                    <i class="fas fa-trash"></i>
+                </div>
+            `;
+
+            liEl.querySelector(".fa-check-square").addEventListener("click", () => {
+                liEl.classList.toggle("checked");
+                task.checked = !task.checked;
+                updateLocalStorage();
+            });
+
+            liEl.querySelector(".fa-trash").addEventListener("click", () => {
+                liEl.remove();
+                tasks = tasks.filter(t => t !== task);
+                updateLocalStorage();
+            });
+
+            ulEl.appendChild(liEl);
+        }
+
+        function updateLocalStorage() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+table{
+    background-color: royalblue;
+    border: 20px black; 
+
+}
+td.po{
+    background-color: blue;
+}
+tr{
+    background-color: lightskyblue;
+}
+td{
+    background-color: lightblue;
+    text-align: center;
+    vertical-align: bottom;
+    text-decoration: aliceblue;
+}

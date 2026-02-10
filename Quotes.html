@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quotes Generation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="quote.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="heading">Quotes For Life</h1>
+        <h2 class="quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <span id="quote">Quote</span>
+            <i class="fa-solid fa-quote-right"></i>
+        </h2>
+        <p class="author" id="author">~ Author</p>
+        <button class="btn" id="btn">Get a Quote</button>
+    </div>
+</body>
+<script>
+    const btnEl = document.getElementById("btn");
+    const quoteEl = document.getElementById("quote");
+    const authorEl = document.getElementById("author");
+
+    const apiURL = "https://api.quotable.io/random";
+
+    async function getQuote() {
+        try {
+            btnEl.innerText = "Loading...";
+            btnEl.disabled = true;
+            quoteEl.innerText = "Updating....";
+            authorEl.innerText = "Updating...";
+            const response = await fetch(apiURL);
+            const data = await response.json();
+
+            const quoteContent = data.content;
+            const quoteAuthor = data.author;
+
+            quoteEl.innerText = quoteContent;
+            authorEl.innerText = "~" + quoteAuthor;
+            btnEl.innerText = "get a quote!";
+            btnEl.disabled = false;
+            console.log(data);
+        }
+        catch (error) {
+            quoteEl.innerText = "An error occoured, tr again later";
+            authorEl.innerText = "error"
+            btnEl.innerText = "get a quote!";
+            btnEl.disabled = false;
+        }
+    }
+    btnEl.addEventListener("click", getQuote);
+
+
+</script>
+
+</html>

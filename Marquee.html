@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Marquee</title>
+  <style>
+    marquee {
+      font-size: 40px;
+      font-style: italic;
+      font-family: cursive;
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body style="text-align:center;">
+  <h1 style="color: aqua;">Marquee Demo</h1>
+  <marquee behavior="slide" direction="right" id="mID" loop="3" bgColor="lightgrey">Computer Science Portal</marquee>
+  <br><br>
+  <button onclick="btnClick()">Return background color of Marquee</button>
+  <p id="pID"></p>
+  <script>
+    function btnClick() {
+      var txt = document.getElementById("mID").bgColor;
+      document.getElementById("pID").innerHTML = txt;
+    }
+  </script>
+</body>
+</html>

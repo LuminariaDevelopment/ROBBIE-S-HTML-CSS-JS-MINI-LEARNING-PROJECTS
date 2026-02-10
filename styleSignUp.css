@@ -1,0 +1,40 @@
+body{
+    background: linear-gradient(to right red rgb(97, 111, 97) gray);
+    font-family: 'Times New Roman', Times, serif;
+}
+form{
+    width: 300px;
+    margin: 20vh auto 0 auto;
+    padding: 20px;
+    background-color: gray;
+    border-radius: 4px;
+    font-size: 12px;
+}
+#form h1{
+    color: orange;
+    text-align: center;
+}
+#form button{
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    color: white;
+    background-color: blue;
+    border: none;
+    border-radius: 10px;
+}
+
+.input-control input:focus{
+    outline: 0;
+}
+.input-control.success input{
+    border-color: green;
+}
+.input-control.error input{
+    border-color: red;
+}
+.input-control.error{
+    color: brown;
+    font-size: 9px;
+    height: 13px;
+}
