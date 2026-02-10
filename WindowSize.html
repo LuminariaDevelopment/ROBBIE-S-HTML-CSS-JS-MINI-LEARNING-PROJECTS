@@ -1,0 +1,22 @@
+<!DOCTYPE HTML>
+
+<html>
+    <head>
+        <title> onresize attribute</title>
+    </head>
+    <script>
+        var i=0;
+        function fun()
+        {
+            var res ="Width = "+ window.outerWidth + "<br>" + "Height =" +window.outerHeight;
+            document.getElementById("p1").innerHTML = res;
+            var res1= i +=1;
+            document.getElementById("s1").innerHTML = res1;
+        }
+    </script>
+    <body onresize="fun()">
+        <h4> This is an example of onresize attribute</h4>
+        <p id="p1"></p>
+        <p> You have resized the window <span id="s1">0</span> times. </p>
+    </body>
+</html>

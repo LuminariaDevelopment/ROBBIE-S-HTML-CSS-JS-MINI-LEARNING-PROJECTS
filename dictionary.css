@@ -1,0 +1,40 @@
+body {
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(18, 18, 88);
+    font-family: 'Courier New', Courier, monospace;
+    color: aliceblue;
+}
+
+.container {
+    background-color: rgba(98, 98, 202, 0.3);
+    padding: 20px;
+    border-radius: 7px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, .3);
+    width: 90%;
+    margin: 10px;
+    max-width: 450px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.heading {
+    font-size: 20px;
+}
+.input {
+    height: 53px;
+    width: 300px;
+    background-color: rgb(98, 98, 202);
+    border-color: rgba(98, 98, 202, 0.4);
+    font-size: 16px;
+    padding: 0 42px;
+    border-radius: 5px;
+}
+
+.meaning-container {
+    display: none;
+}

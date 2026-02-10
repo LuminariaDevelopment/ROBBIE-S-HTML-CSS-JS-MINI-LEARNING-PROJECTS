@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Windows onload event</title> 
+        <style>
+        #bg{
+            width:200px;
+            height: 200px;
+            border: 5px solid blue;
+        }
+        </style>
+        <script>
+            window.onload = function(){
+            document.getElementById("bg").style.backgroundColor="lightgreen";
+            document.getElementById("bg").style.width="400px";
+            document.getElementById("bg").style.height="600px";
+            }
+        </script>
+    </head>
+    <body>
+        <h2>This is the example of window.onload()</h2>
+        <div id="bg"></div>
+    </body>
+</html>

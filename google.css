@@ -1,0 +1,49 @@
+.google{
+    display: block; margin: 0 auto; 
+    margin-top: 170px;
+    height: 100px;
+    width: 280px;
+}
+
+
+input{
+    display: block; margin: 0 auto; 
+    height: 40px;
+    width: 600;
+    margin-top: 40px;
+    border: 2px solid lightgray;
+    border-radius: 50px;
+}
+.search_icon{
+    display: block; margin: 0 auto; 
+    margin-top: -92px;
+    margin-left: 450px;
+    height: 15px;
+    width: 15px;
+}
+
+.microphone_icon{
+    display: block; margin: 0 auto; 
+    margin-top: -20px;
+    margin-right: 450px;
+    height: 23px;
+    width: 23px;
+}
+
+.about{
+    margin-top: -330px;
+    margin-left: 26px;
+}
+
+.signin{
+    margin-top: -330px;
+    margin-left: 1338px;
+    height: 37px;
+    width: 135px;
+}
+.search{
+    margin-top: 343px;
+    margin-left: 612px;
+
+}
+

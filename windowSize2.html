@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> onresize attribute</title>
+    </head>
+    <body>
+        <p id="p1"></p>
+        <p> You have resized the window <span id="s1">0 </span> times </p>
+        <script>
+            window.addEventListener("resize", fun);
+            var i=0;
+            function fun()
+            {
+                var res = "Width = "+ window.outerWidth + "<br>" + "Height = "+ window.outerHeight;
+                document.getElementById("p1").innerHTML = res;
+                var res1 = i+=1;
+                document.getElementById("s1").innerHTML = res1;
+            }
+        </script>
+    </body>
+</html>

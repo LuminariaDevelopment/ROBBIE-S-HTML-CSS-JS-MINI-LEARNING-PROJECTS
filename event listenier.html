@@ -1,0 +1,20 @@
+<html>
+    <head>
+        <title>EventListener</title>
+    </head>
+    <body>
+        <p>Example of the addEventListner() method</p>
+        <p>Click on the following button to see the effect.</p>
+        <button id="BTN">Click me</button>
+        <p id="para1"></p>
+        <input type="button" value="Click Not"/>
+        <script>
+            const element = document.getElementById("BTN");
+            element.addEventListener("click", show);
+            function show()
+            {
+            document.getElementById("para1").innerHTML="Hello Event Listener"
+            }
+        </script>
+    </body>
+</html>

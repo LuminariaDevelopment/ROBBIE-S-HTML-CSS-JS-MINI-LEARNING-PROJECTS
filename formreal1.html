@@ -1,0 +1,32 @@
+<html>
+    <title>Form with validation</title>
+    <link rel="stylesheet" href="style1.css">
+    <body>
+        <div id="form-container">
+            <h2>Login</h2>
+            <form action=" " onsubmit="return validateForm()">
+                <input type="text" placeholder="Username" id="userName">
+                <p id="userError" class="error"></p>
+                <br>
+                <input type="text" placeholder="Password" id="userPass"> 
+                <p id="userError" class="error"></p>
+                <br>
+                <input type="submit">
+            </form>
+        </div>
+        <script>
+            var userN = document.getElementById("userName"); 
+            var userp = document.getElementById("userPass");
+            function validateForm()
+            {
+                if (userN.value==" ")
+                {
+                    document.f1.getElementById("userError").innerHTML = "Username is empty"
+                    console.log("Username is empty")
+                }
+                return false;
+
+            }
+        </script>
+    </body>
+</html>

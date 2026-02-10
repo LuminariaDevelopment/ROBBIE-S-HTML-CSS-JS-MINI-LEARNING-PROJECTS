@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Event handling on Paragraph</title>
+    </head>
+    <body>
+        <h3>This is an example of using click event.</h3> 
+        <p> Click the following text to see the effect</p> 
+        <p id="para">Click me</p>
+        <script>
+            document.getElementById("para").onclick=function()
+            {
+            fun();
+            };
+            function fun()
+            {
+            document.getElementById("para").innerHTML=" Welecome to my web page";
+            document.getElementsByTagName("body")[0].style.color ="cyan";
+            document.getElementsByTagName("body")[0].style.backgroundColor="lightpink";
+            document.getElementsByTagName("body")[0].style.fontSize="30px";
+            document.getElementsByTagName("para")[0].style.border="5px soild green";
+            }
+        </script>
+    </body>
+</html>

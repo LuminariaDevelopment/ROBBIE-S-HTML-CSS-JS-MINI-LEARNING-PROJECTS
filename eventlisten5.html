@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Adding Event Listener</title>
+    </head>
+    <body>
+        <h2 id="h22" ondblclick="fun()">Hello Heading :)</h2>
+        <h3>Double Click the text "Hello Heading" to see the effect</h3> 
+        <p> This is an example of using<b> ondblclick </b> attribute</p> 
+        <script>
+            document.getElementById("h22").addEventListener("dblclick", fun);
+            function fun ()
+            {
+                document.getElementById("h22").innerHTML="Welcome to my webpage"
+            }
+        </script>
+    </body>
+</html>

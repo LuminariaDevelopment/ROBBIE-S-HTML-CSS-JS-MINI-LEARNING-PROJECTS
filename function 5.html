@@ -1,0 +1,30 @@
+<html> 
+    <head>
+        <title> Function with similar parameter</title> 
+    </head> 
+    <body> 
+        <script>
+            function test(x,y)
+            {
+            if(x>y)
+                document.write(x +" is greater.</br>"); 
+            else if(y>x)
+                document.write(y +" is greater.</br>"); 
+            else
+                document.write(x + " and " + y + " are equal.</br>");
+            }
+
+            function sum(x,y)
+            {
+                var s= x+y;
+                document.write("sum of" + x + "and" + y + "is-" + s);
+            }
+
+            var a=prompt("Enter the first number-"); 
+            var b=prompt("Enter the second number-"); 
+            test(99, 100); 
+            test(a,b);
+            test(100, 100); 
+        </script>
+    </body> 
+</html>

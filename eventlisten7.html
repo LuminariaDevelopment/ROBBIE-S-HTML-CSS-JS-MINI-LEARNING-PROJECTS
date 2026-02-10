@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Windows onload event</title>
+        </head>
+        <script>
+            var img="null";
+            function init()
+            {
+                img=document.getElementById("myimg");
+                img.style.position = 'relative';
+                img.style.left = "50px"
+            }
+            function moveRight()
+            {
+             img.style.left =parseInt(img.style.left) + 100 + 'px';
+            }
+            window.onload =init;
+    </script>
+    <body>
+        <form>
+            <img id="myimg" src="books.png"/>
+            <p>Click on the button to move the image</p>
+            <input type="button" value="ClickMe" onclick="moveRight()";/>
+        </form>
+    </body>
+</html>

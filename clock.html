@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Clock | Digital Time</title>
+  <style>
+    body {
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .clock {
+      background: rgba(30, 41, 59, 0.7);
+      padding: 3rem 4rem;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    #time {
+      font-size: 5rem;
+      font-weight: 700;
+      color: #818cf8;
+      text-shadow: 0 0 20px rgba(129, 140, 248, 0.5);
+    }
+
+    #ampm {
+      font-size: 1.5rem;
+      color: #f472b6;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="clock">
+    <h2>Local Time</h2>
+    <div class="display">
+      <span id="time">00:00:00</span>
+      <span id="ampm">AM</span>
+    </div>
+  </div>
+
+  <script>
+    const timeEl = document.getElementById("time");
+    const ampmEl = document.getElementById("ampm");
+
+    function updateClock() {
+      const date = new Date();
+      let hours = date.getHours();
+      let minutes = date.getMinutes();
+      let seconds = date.getSeconds();
+      let ampm = hours >= 12 ? "PM" : "AM";
+
+      hours = hours % 12;
+      hours = hours ? hours : 12; // 0 should be 12
+
+      hours = hours < 10 ? "0" + hours : hours;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      seconds = seconds < 10 ? "0" + seconds : seconds;
+
+      timeEl.textContent = `${hours}:${minutes}:${seconds}`;
+      ampmEl.textContent = ampm;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+
+</html>

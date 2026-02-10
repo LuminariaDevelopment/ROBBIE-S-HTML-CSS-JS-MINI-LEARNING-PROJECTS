@@ -1,0 +1,23 @@
+<html>
+    <body>
+        <form name="f1" onsubmit="return validate()"> Age:<input type="text" name="t4"><br>
+            <span id="numloc"></span><br>
+            <input type="submit" value="register">
+        </form>
+        <script>
+            function validate()
+            {
+                var a=document.f1.t4.value;
+                if (isNaN(a))
+                {
+                    document.getElementById("numloc").innerHTML="Enter numerics only";
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }
+        }
+    </script>
+    </body>
+</html>

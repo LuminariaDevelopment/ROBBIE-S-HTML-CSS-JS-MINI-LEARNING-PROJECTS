@@ -1,0 +1,33 @@
+div{
+    border: solid 1px blue;
+
+}
+
+a{
+    border: solid 6px black;
+    width: solid 400px;
+    margin: 10px;
+    padding: 10px;
+}
+a:link{
+    background-color: lightskyblue;
+
+}
+
+a:visited{
+    color: darkblue;
+}
+
+a:hover{
+    background-color: royalblue;
+}
+
+a:active{
+    color :yellow;
+}
+
+.ab{
+    position: absolute;
+    margin-top: 100px;
+    left: 100px;
+}

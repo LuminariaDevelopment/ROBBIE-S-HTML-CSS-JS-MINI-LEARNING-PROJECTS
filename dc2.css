@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    display: grid;
+    height: 100%;
+    background: #eee;
+    place-items: center;
+}
+
+.dgclock {
+    height: 100px;
+    width: 360px;
+    background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+    cursor: default;
+    border-radius: 10px;
+    animation: animate 1.5s linear infinite;
+}
+
+.dgclock .display .dgclock span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dgclock .display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    background: #1b1b1b;
+    height: 85px;
+    width: 345px;
+    text-align: center;
+}
+
+.dgclock .display #time {
+    line-height: 85px;
+    position: relative;
+    color: #fff;
+    font-size: 50px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: animate 1.5s linear infinite;
+}
+
+@keyframes animate {
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+.dgclock span {
+    height: 100%;
+    width: 100%;
+    background: inherit;
+    border-radius: 10%;
+}
+
+.dgclock span:first-child {
+    filter: blur(10px);
+}
+
+.dgclock span:last-child {
+    filter: blur(10px);
+}
+

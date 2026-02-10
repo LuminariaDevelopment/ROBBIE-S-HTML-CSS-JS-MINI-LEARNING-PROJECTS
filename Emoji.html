@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Emoji Explorer</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: sans-serif;
+            background: #f0f4f8;
+            padding: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        .btn {
+            font-size: 5rem;
+            width: 150px;
+            height: 150px;
+            border: none;
+            background: #e2e8f0;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        .emoji-name {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .loading {
+            font-style: italic;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Click for Emoji</h2>
+        <button class="btn" id="btn" disabled>⌛</button>
+        <p class="emoji-name" id="emoji-name">Loading collection...</p>
+    </div>
+
+    <script>
+        const btnEl = document.getElementById("btn");
+        const emojiNameEl = document.getElementById("emoji-name");
+        let emojis = [];
+
+        async function init() {
+            try {
+                const res = await fetch("https://emoji-api.com/emojis?access_key=3c36752eb148bba457b158ae6fd3285a8ad85778");
+                emojis = await res.json();
+                btnEl.disabled = false;
+                btnEl.innerText = "😀";
+                emojiNameEl.innerText = "Ready!";
+            } catch (e) {
+                emojiNameEl.innerText = "Failed to load emojis.";
+            }
+        }
+
+        btnEl.addEventListener("click", () => {
+            if (emojis.length === 0) return;
+            const random = emojis[Math.floor(Math.random() * emojis.length)];
+            btnEl.innerText = random.character;
+            emojiNameEl.innerText = random.unicodeName.replace(/e\d+.\d+\s/, '');
+        });
+
+        init();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px;
+            box-sizing: border-box;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.87);
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 600px;
+            padding-bottom: 20vh;
+        }
+
+        .google-logo {
+            width: 272px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-input:hover {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        .icon {
+            position: absolute;
+            width: 20px;
+            opacity: 0.5;
+        }
+
+        .glass {
+            left: 15px;
+        }
+
+        .mic {
+            right: 15px;
+            cursor: pointer;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            color: #3c4043;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            border-color: #dadce0;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            color: #202124;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#">Gmail</a>
+        <a href="#">Images</a>
+        <img src="sign.png" style="width: 32px; border-radius: 50%; cursor: pointer;" alt="Sign In">
+    </nav>
+    <div class="main">
+        <img class="google-logo" src="google.png" alt="Google">
+        <div class="search-box">
+            <img src="glass.png" class="icon glass" alt="">
+            <input type="text" class="search-input">
+            <img src="Mic_new.png" class="icon mic" alt="">
+        </div>
+        <div class="buttons">
+            <button class="btn">Google Search</button>
+            <button class="btn">I'm Feeling Lucky</button>
+        </div>
+    </div>
+</body>
+
+</html>

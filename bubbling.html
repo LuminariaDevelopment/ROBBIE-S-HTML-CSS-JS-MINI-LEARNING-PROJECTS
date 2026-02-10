@@ -1,0 +1,44 @@
+<html>
+    <head>
+        <title>Bubbling and Capturing</title>
+        <style>
+            div{
+                background-color:
+                lightblue;
+                border: 3px solid black;
+                font-size: 30px;
+                text-align: center;
+            }
+            span{
+                border: 2px green;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Bubbling</h1>
+        <div id="d1">
+            This is a div element.
+        <br><br>
+        <span id="s1"> This is a span element </span>
+        </div>
+        <div id="d2">
+            This is the second div element.
+        <br><br>
+        <span id="s2">This is second span element.</span>
+        </div>
+    <script>
+        document.getElementById("d1").addEventListener("dblclick", function()
+            {
+                alert("You have doubleclicked on div element")}, false); 
+            document.getElementById("s1").addEventListener("dblclick",function()
+            {
+                alert("You have doubleclicked on the span element")}, false); 
+            document.getElementById("d2").addEventListener("dblclick",function()
+            {
+                alert("you have clicked on second div element")},true); 
+            document.getElementById("s2").addEventListener("dblclick", function()
+            {
+                alert("You have doubleclicked on the second span element")},true);
+        </script>
+    </body>
+</html>

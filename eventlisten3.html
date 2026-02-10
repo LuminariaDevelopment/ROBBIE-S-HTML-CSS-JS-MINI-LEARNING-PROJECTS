@@ -1,0 +1,36 @@
+
+<html>
+    <head>
+        <title>Event Listeners and functions </title>
+    </head>
+    <body>
+        <p> Example of EventListener() method()</p>
+        <p>Click the following button to see the effect</p> 
+        <button id="btn">Click Me</button>
+        <button id="btn1">Click Me</button>
+        <p id="paragraph"></p>
+        <p id="para">
+        <script>
+            document.getElementById("btn").addEventListener("click", fun)
+            document.getElementById("btn1").addEventListener("click", fun)
+            function fun()
+            {
+                alert("Hello AddEventListener");
+            }
+            function fun1()
+            {
+                document.getElementById("paragraph").innerHTML = "This is the second function";
+            }
+            function fun2()
+            {
+                document.getElementById("para").innerHTML = "This is the third function";
+            }
+
+            var mybtn = document.getElementById("btn");
+            var mybtn1 = document.getElementById("btn1");
+            mybtn.addEventListener("click",fun);
+            mybtn.addEventListener("click",fun1);
+            mybtn.addEventListener("click",fun2);
+        </script>
+    </body>
+</html>

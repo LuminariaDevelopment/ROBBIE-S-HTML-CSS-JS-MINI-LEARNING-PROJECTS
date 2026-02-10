@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Event Listeners and functions </title>
+    </head>
+    <body>
+        <p> Example of EventListener() method()</p>
+        <p>Click the following button to see the effect</p>
+        <button id="btn">Click Me</button>
+        <p id="paragraph"></p>
+        <script>
+            document.getElementById("btn").addEventListener("click",fun)
+            function fun()
+            {
+            document.getElementById("paragraph").innerHTML = "Hello Robbie" + "<br>" + "Lets learn addEventListener";
+            }
+        </script>
+    </body>
+</html>
+

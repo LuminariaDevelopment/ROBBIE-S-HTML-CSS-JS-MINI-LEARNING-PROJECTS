@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar | The Future of Design</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #000;
+      --secondary: #fff;
+      --accent: #ff3e00;
+      --font-main: 'Outfit', sans-serif;
+      --font-display: 'Bodoni Moda', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--secondary);
+      color: var(--primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 3rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 15vw, 12rem);
+      line-height: 0.9;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: -4px;
+    }
+
+    .hero-desc {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin-bottom: 3rem;
+      opacity: 0.8;
+    }
+
+    .btn-main {
+      padding: 1.5rem 4rem;
+      background: var(--primary);
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.875rem;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+
+    .btn-main:hover {
+      background: var(--accent);
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 10rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      margin-bottom: 4rem;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 4rem;
+    }
+
+    .service-info {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .service-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 4rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 0.875rem;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">STELLAR.</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="btn-sm" style="font-weight: 700;">HIRE US</a>
+  </nav>
+
+  <header>
+    <h1>Limitless<br>Potential.</h1>
+    <p class="hero-desc">We build digital experiences that define industries. Modern, minimalist, and exceptionally
+      fast.</p>
+    <a href="#services" class="btn-main">Explore Work</a>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="grid">
+        <div>
+          <h2>The Vision</h2>
+        </div>
+        <div>
+          <p style="font-size: 1.5rem; margin-bottom: 2rem;">We believe in the power of simplicity. Every pixel should
+            serve a purpose, every movement should feel natural.</p>
+          <p>Our studio specializes in high-fidelity interface design and advanced web development. Based in the heart
+            of the digital frontier, we push the boundaries of what's possible on the web.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background: #fafafa;">
+      <h2>Capabilities</h2>
+      <div class="grid">
+        <div class="service-info">
+          <h3>01 Art Direction</h3>
+          <p>Crafting visual identities that resonate and endure in a crowded marketplace.</p>
+        </div>
+        <div class="service-info">
+          <h3>02 Web Engineering</h3>
+          <p>Developing robust, scalable web architectures with cutting-edge technology.</p>
+        </div>
+        <div class="service-info">
+          <h3>03 Interaction</h3>
+          <p>Creating immersive experiences through motion design and smooth transitions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Let's Talk.</h2>
+      <p style="font-size: 2rem;">hello@stellar-design.com</p>
+      <p style="margin-top: 2rem;">Available for new projects in 2026.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Stellar Design Studio. All Rights Reserved.</p>
+  </footer>
+</body>
+
+</html>

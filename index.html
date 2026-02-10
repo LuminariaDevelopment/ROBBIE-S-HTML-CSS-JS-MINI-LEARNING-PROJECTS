@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #fff;
+            color: #000;
+            padding: 20px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+
+        #search {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #000;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .project-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 5px;
+        }
+
+        .project-item {
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        a:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .count {
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>ROBBIE'S HTML/CSS/JS MINI LEARNING PROJECTS</h1>
+    <div class="count" id="count">TOTAL HTML/CSS/JS PROJECTS: 0</div>
+    <input type="text" id="search" placeholder="FILTER HTML PROJECTS..." autofocus>
+
+    <ul class="project-list" id="project-list"></ul>
+
+    <script>
+        const projects = [
+            "Arrays.html", "Calender.html", "Dom.html", "Emoji.html", "FormValidation.html",
+            "Game.html", "Google.html", "ImageRandom.html", "Java 3.html", "Jave 5.html",
+            "Landing page.html", "Marquee.html", "Nav page.html", "Odd or even.html",
+            "Quotes.html", "Ripple Button.html", "SignUp.html", "Simple calc.html",
+            "Trails.html", "Videoplayer.html", "WindowSize.html", "all odd numbers.html",
+            "break.html", "bubbling.html", "casemonths.html", "clock.html",
+            "colorchange.html", "colorsquars.html", "continule.html", "countdown.html",
+            "dictionary.html", "display.html", "doloop.html", "dowhile1.html",
+            "dowhile2.html", "drag.html", "event listenier.html", "eventlisten2.html",
+            "eventlisten3.html", "eventlisten5.html", "eventlisten6.html",
+            "eventlisten7.html", "eventlisten8.html", "eventlistener4.html",
+            "eventonphargraph.html", "faq.html", "form.html", "form2.html",
+            "formreal.html", "formreal1.html", "formtest.html", "function 3.html",
+            "function 5.html", "function.html", "function2.html", "function4.html",
+            "functions test.html", "glow.html", "greatest.html", "images.html",
+            "java 2.html", "java 4.html", "java.html", "java6.html",
+            "javadatetime.html", "land.html", "loadingbar.html", "loops.html",
+            "mainwebpage.html", "mouseover.html", "notes.html", "overlapping.html",
+            "printimage.html", "quiz.html", "rps.html", "simple adding.html",
+            "sources.html", "table.html", "taskapp.html", "tempeture.html",
+            "test.html", "test1.html", "testingmovie.html", "testwebsite.html",
+            "todo.html", "toggle mode.html", "usd to eros.html", "var.html",
+            "vote.html", "webpage.html", "while.html", "while1.html",
+            "windowSize2.html", "word counter.html"
+        ];
+
+        const list = document.getElementById('project-list');
+        const search = document.getElementById('search');
+        const count = document.getElementById('count');
+
+        function render(filter = '') {
+            list.innerHTML = '';
+            const filtered = projects.filter(p => p.toLowerCase().includes(filter.toLowerCase())).sort();
+            count.innerText = `TOTAL HTML ENTRIES: ${filtered.length}`;
+
+            filtered.forEach(p => {
+                const li = document.createElement('li');
+                li.className = 'project-item';
+                li.innerHTML = `<a href="${p}">[ ] ${p}</a>`;
+                list.appendChild(li);
+            });
+        }
+
+        search.addEventListener('input', (e) => render(e.target.value));
+        render();
+    </script>
+</body>
+
+</html>
