@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Video Trailer</title>
+    <link rel="stylesheet" href="videoplayer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFKKxLhei659CQXF"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="main-container">
+        <img src="movee.jpg" alt="movie-image">
+        <h2>Movie Title</h2>
+        <p>
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+            ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+            anim id est laborum."
+        </p>
+        <button class="btn">Watch Now</button>
+    </div>
+    <div class="trailer-container">
+        <video src="Video.mp4" controls></video>
+        <i class="fas fa-xmark close-icon"></i>
+    </div>
+    <script>
+        const btnEl = document.querySelector(".btn");
+        const closeIconEl = document.querySelector(".close-icon");
+        const trailerContainerEl = document.querySelector(".trailer-container");
+        const videoEl = document.querySelector("video");
+
+        btnEl.addEventListener("click", () => {
+            trailerContainerEl.classList.remove("active");
+            trailerContainerEl.style.visibility = "visible";
+            trailerContainerEl.style.opacity = "1";
+        });
+
+        closeIconEl.addEventListener("click", () => {
+            trailerContainerEl.style.visibility = "hidden";
+            trailerContainerEl.style.opacity = "0";
+            videoEl.pause();
+            videoEl.currentTime = 0;
+        });
+    </script>
+</body>
+
+</html>
